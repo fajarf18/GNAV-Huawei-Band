@@ -61,13 +61,7 @@ APK dengan kunci tanda tangan berbeda tidak bisa menimpa versi yang sudah terpas
 | `NavigationNotificationHelper.kt` | Mengirim notifikasi untuk Band |
 | `MainActivity.kt` | Layar pengaturan |
 
-## Keterbatasan
-
-- Baru diuji lewat simulasi, belum di HP dan Band sungguhan.
-- Android 16: jarak bisa tidak muncul. Matikan **Info terbaru langsung** di pengaturan notifikasi Maps.
-- Dengan pengaturan awal, Band bisa bergetar tiap 5 detik selama navigasi.
-- Panah putar balik selalu digambar ke kanan, sesuai lalu lintas Indonesia.
-
 ## Catatan
 
 Dikembangkan dari source RIGTEXNAV untuk Huawei Band 11 Pro. Proyek ini tidak berafiliasi dengan Google atau Huawei.
+Dikembangkan kembali untuk Huawei Band 11.
