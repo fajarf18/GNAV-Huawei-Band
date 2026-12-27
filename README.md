@@ -1,4 +1,5 @@
 # RIGTEXNAV 11
+SCRIPT INI BERBASIS OPEN SOURCE DAN DIBAGIKAN OLEH https://www.threads.com/@rizka_triansah kemudian di rebuild dan dikembangkan untuk versi Huawei Smart Band 11
 
 Aplikasi Android yang menampilkan petunjuk belok Google Maps di **Huawei Band 11**: panah besar, jarak, dan nama jalan.
 
