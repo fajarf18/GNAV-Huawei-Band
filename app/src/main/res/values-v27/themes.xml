@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ikon bar navigasi gelap baru tersedia sejak Android 8.1 -->
+    <style name="Theme.RIGTEXNAV" parent="Base.Theme.RIGTEXNAV">
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

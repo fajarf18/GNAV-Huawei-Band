@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RIGTEXNAV 11</string>
+    <string name="guide_steps">1. Tekan \"Izinkan Notif\" dan \"Akses Notif\", lalu aktifkan RIGTEXNAV 11. Sakelarnya terkunci? Buka Info aplikasi RIGTEXNAV 11, tekan ⋮, pilih \"Izinkan setelan terbatas\", lalu coba lagi.\n\n2. Buka Huawei Kesehatan &gt; Perangkat &gt; HUAWEI Band 11 &gt; Notifikasi. Aktifkan RIGTEXNAV 11 dan matikan Maps agar tidak dobel di Band.\n\n3. Di halaman itu juga, matikan \"Bisukan notifikasi ketika menggunakan ponsel\", atau pilih Mode notifikasi \"Beri tahu di kedua perangkat\". Tanpa ini Band diam selama layar HP menyala.\n\n4. Tekan \"Tes Kirim ke Band\" untuk memastikan panah muncul di Band. Bentuknya tidak rapi? Ganti Gaya Panah.\n\n5. Android 16 dan jaraknya tidak muncul? Buka Setelan &gt; Aplikasi &gt; Maps &gt; Notifikasi, lalu matikan \"Info terbaru langsung\" (Live updates).\n\n6. Arah di Band tidak sesuai? Buka \"Data Maps Terakhir\" di atas, lalu salin isinya untuk diperiksa.</string>
+</resources>

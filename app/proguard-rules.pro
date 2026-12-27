@@ -1,0 +1,1 @@
+# RIGTEXNAV ProGuard rules
