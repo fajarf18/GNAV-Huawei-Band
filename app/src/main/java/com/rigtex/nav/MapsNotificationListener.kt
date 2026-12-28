@@ -11,7 +11,7 @@ import android.service.notification.StatusBarNotification
 
 /**
  * Mendengarkan notifikasi aktif dari Google Maps dan meneruskannya sebagai
- * notifikasi ringkas berikon panah besar untuk Huawei Band 11,
+ * notifikasi ringkas berikon panah besar untuk Huawei Band,
  * dilengkapi filter anti-spam jarak agar Band tidak bergetar terus-menerus.
  */
 class MapsNotificationListener : NotificationListenerService() {

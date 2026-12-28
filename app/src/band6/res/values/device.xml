@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">RIGTEXNAV 6</string>
+    <string name="device_name" translatable="false">HUAWEI Band 6</string>
+    <!-- Gaya panah yang tersedia; yang pertama adalah pilihan awal -->
+    <string name="arrow_styles" translatable="false">BLOCK,LETTERS</string>
+</resources>

@@ -21,7 +21,30 @@ object BigArrow {
     )
 
     fun render(type: DirectionArt.Type, block: String, blank: String): String =
-        PATTERNS.getValue(type).joinToString("\n") { row ->
+        draw(PATTERNS.getValue(type), block, blank)
+
+    /** Tanpa kolom kosong di kiri, untuk layar 194 piksel (Band 6 sampai 10). Lebar paling banyak 5 kotak. */
+    fun renderNarrow(type: DirectionArt.Type, block: String, blank: String): String {
+        val rows = PATTERNS.getValue(type)
+        val margin = rows.minOf { row -> row.indexOfFirst { it != '.' } }
+        return draw(rows.map { it.drop(margin) }, block, blank)
+    }
+
+    /** Hanya karakter keyboard biasa, jadi tampil di Band mana pun. */
+    fun renderLetters(type: DirectionArt.Type): String = when (type) {
+        DirectionArt.Type.LEFT -> "<<<<<<\n<<<<<<"
+        DirectionArt.Type.RIGHT -> ">>>>>>\n>>>>>>"
+        DirectionArt.Type.STRAIGHT -> "^ ^ ^ ^\n^ ^ ^ ^"
+        DirectionArt.Type.SLIGHT_LEFT -> "\\ \\ \\ \\\n<<<<<<"
+        DirectionArt.Type.SLIGHT_RIGHT -> "/ / / /\n>>>>>>"
+        DirectionArt.Type.U_TURN -> "U U U U\nU U U U"
+        DirectionArt.Type.ROUNDABOUT -> "O O O O\nO O O O"
+        DirectionArt.Type.DESTINATION -> "* * * *\n* * * *"
+        DirectionArt.Type.DEFAULT -> "- - - -"
+    }
+
+    private fun draw(rows: List<String>, block: String, blank: String): String =
+        rows.joinToString("\n") { row ->
             row.map { cell ->
                 when (cell) {
                     '#' -> block

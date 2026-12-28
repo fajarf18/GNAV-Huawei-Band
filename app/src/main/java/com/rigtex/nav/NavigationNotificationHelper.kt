@@ -12,7 +12,7 @@ import android.os.Looper
 
 /**
  * Helper untuk membuat Notification Channel `rigtexnav_channel` serta mengirim dan
- * menghapus notifikasi navigasi agar diteruskan oleh Huawei Health ke Huawei Band 11.
+ * menghapus notifikasi navigasi agar diteruskan oleh Huawei Health ke Huawei Band.
  */
 object NavigationNotificationHelper {
 
@@ -32,7 +32,7 @@ object NavigationNotificationHelper {
             CHANNEL_NAME,
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Meneruskan instruksi arah Google Maps ke Huawei Band 11"
+            description = "Meneruskan instruksi arah Google Maps ke ${context.getString(R.string.device_name)}"
             enableVibration(true)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }

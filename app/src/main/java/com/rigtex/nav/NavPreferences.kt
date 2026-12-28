@@ -62,13 +62,16 @@ object NavPreferences {
     fun formatCooldownLabel(seconds: Int): String =
         if (seconds <= 0) "Langsung (Tanpa Jeda)" else "Jeda $seconds detik"
 
+    /** Gaya panah yang cocok untuk model Band ini; yang pertama adalah pilihan awal. */
+    fun getAvailableStyles(context: Context): List<DirectionArt.Style> {
+        val names = context.getString(R.string.arrow_styles).split(",")
+        return DirectionArt.Style.entries.filter { it.name in names }.sortedBy { names.indexOf(it.name) }
+    }
+
     fun getArrowStyle(context: Context): DirectionArt.Style {
-        val name = prefs(context).getString(
-            KEY_ARROW_STYLE,
-            DirectionArt.Style.BIG_ARROW.name
-        )
-        return DirectionArt.Style.entries.firstOrNull { it.name == name }
-            ?: DirectionArt.Style.BIG_ARROW
+        val styles = getAvailableStyles(context)
+        val name = prefs(context).getString(KEY_ARROW_STYLE, null)
+        return styles.firstOrNull { it.name == name } ?: styles.first()
     }
 
     fun setArrowStyle(context: Context, style: DirectionArt.Style) {

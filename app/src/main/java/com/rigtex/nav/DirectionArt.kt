@@ -4,7 +4,7 @@ import android.content.Context
 
 /**
  * Menyediakan representasi panah besar berbasis blok emoji berwarna & segitiga arah
- * dengan perataan posisi mengikuti arah belokan untuk layar Huawei Band 11 (1,62 inci, 286 x 482 piksel).
+ * dengan perataan posisi mengikuti arah belokan untuk layar Huawei Band. Gaya yang tersedia per model ada di res/values/device.xml.
  */
 object DirectionArt {
 
@@ -19,7 +19,11 @@ object DirectionArt {
         BIG_ARROW_EMOJI("Panah Besar 2 (⬆️⬜)"),
         COLORED_POSITIONED("Aksen Kuning (🟨▶)"),
         WHITE_POSITIONED("Putih (⬜▶)"),
-        CLEAN_EMOJI("Emoji Tunggal")
+        CLEAN_EMOJI("Emoji Tunggal"),
+
+        // Tanpa emoji, untuk Band yang tidak bisa menampilkannya
+        BLOCK("Panah Blok (█)"),
+        LETTERS("Panah Huruf (<<<)")
     }
 
     enum class Type(val shortLabel: String) {
@@ -71,14 +75,22 @@ object DirectionArt {
     ): Pair<String, String> {
         val style = getSelectedStyle(context)
         val label = labelOf(direction, roundabout)
-        val plainTitle = if (!distance.isNullOrBlank()) "$distance · $label" else label
+        val separator = if (style == Style.LETTERS) "-" else "·"
+        val plainTitle = if (!distance.isNullOrBlank()) "$distance $separator $label" else label
         val bigArrow = style == Style.BIG_ARROW || style == Style.BIG_ARROW_EMOJI
         val title = if (bigArrow) "${BigArrow.titleIcon(direction)} $plainTitle" else plainTitle
 
         val art = renderArt(direction, style)
-        val shortRoad = roadOrDetail.trim().take(28)
+        val shortRoad = shortenRoad(roadOrDetail.trim())
         val body = if (shortRoad.isNotBlank()) "$art\n$shortRoad" else art
         return title to body
+    }
+
+    /** Memotong nama jalan panjang di batas kata. */
+    internal fun shortenRoad(road: String, max: Int = 28): String {
+        if (road.length <= max) return road
+        val cut = road.take(max + 1).substringBeforeLast(' ', missingDelimiterValue = "")
+        return cut.ifEmpty { road.take(max) }.trimEnd(' ', ',', '-')
     }
 
     /** Contoh: "KIRI", atau "BUNDARAN KIRI" bila belokannya keluar dari bundaran ke kiri. */
@@ -99,6 +111,8 @@ object DirectionArt {
         Style.COLORED_POSITIONED -> renderColoredPositioned(type)
         Style.WHITE_POSITIONED -> renderWhitePositioned(type)
         Style.CLEAN_EMOJI -> renderCleanEmoji(type)
+        Style.BLOCK -> BigArrow.renderNarrow(type, block = "█", blank = "\u3000")
+        Style.LETTERS -> BigArrow.renderLetters(type)
     }
 
     private fun renderColoredPositioned(type: Type): String = when (type) {

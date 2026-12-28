@@ -49,6 +49,11 @@ class MainActivity : Activity() {
         tvCooldownValue = findViewById(R.id.tvCooldownValue)
         tvLastMapsValue = findViewById(R.id.tvLastMapsValue)
 
+        val app = getString(R.string.app_name)
+        val device = getString(R.string.device_name)
+        findViewById<TextView>(R.id.tvSubtitle).text = getString(R.string.subtitle, device)
+        findViewById<TextView>(R.id.tvGuide).text = getString(R.string.guide_steps, app, device)
+
         val switchForwarding = findViewById<Switch>(R.id.switchForwarding)
         switchForwarding.isChecked = NavPreferences.isForwardingEnabled(this)
         switchForwarding.setOnCheckedChangeListener { _, isChecked ->
@@ -217,7 +222,7 @@ class MainActivity : Activity() {
         )
 
         toast(
-            if (sent) "Notifikasi tes dikirim ke Huawei Band 11" else "Gagal mengirim notifikasi tes"
+            if (sent) "Notifikasi tes dikirim ke ${getString(R.string.device_name)}" else "Gagal mengirim notifikasi tes"
         )
     }
 
@@ -304,7 +309,7 @@ class MainActivity : Activity() {
     }
 
     private fun cycleArrowStyle() {
-        val styles = DirectionArt.Style.entries
+        val styles = NavPreferences.getAvailableStyles(this)
         val current = DirectionArt.getSelectedStyle(this)
         val next = styles[(styles.indexOf(current) + 1) % styles.size]
         DirectionArt.setSelectedStyle(this, next)
