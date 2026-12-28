@@ -15,7 +15,7 @@ Aplikasi Android yang menampilkan petunjuk belok Google Maps di **Huawei Band 11
 | 9, 10 | 194 × 368 | Panah Blok, gaya beremoji bisa dipilih |
 | 11 | 286 × 482 | Panah Besar dengan ikon biru |
 
-APK ada di halaman [Releases](https://github.com/fajarf18/GNAV-Huawei-Band11/releases). Pasang satu saja; dua varian yang aktif bersamaan membuat notifikasi dobel. Di langkah pemasangan, ganti "11" dengan nomor Band Anda.
+APK ada di halaman [Releases](https://github.com/fajarf18/GNAV-Huawei-Band/releases). Pasang satu saja; dua varian yang aktif bersamaan membuat notifikasi dobel. Di langkah pemasangan, ganti "11" dengan nomor Band Anda.
 
 Varian Band 6 sampai 10 baru diuji lewat simulasi. Jika panahnya tidak rapi atau muncul kotak kosong, ganti **Gaya Panah** ke **Panah Huruf**.
 
