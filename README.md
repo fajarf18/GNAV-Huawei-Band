@@ -5,19 +5,33 @@ Aplikasi Android yang menampilkan petunjuk belok Google Maps di **Huawei Band 11
 
 ![Pratinjau panah](docs/pratinjau-panah.png)
 
-*Gambar di atas adalah simulasi, bukan foto Band.*
+*Gambar di atas adalah simulasi untuk Band 11, bukan foto Band.*
 
 ## Pilih APK sesuai Band
 
 | Band | Layar | Panah awal |
 |---|---|---|
-| 6, 7, 8 | 194 × 368 | Panah Blok, tanpa emoji |
-| 9, 10 | 194 × 368 | Panah Blok, gaya beremoji bisa dipilih |
+| 6, 7, 8, 9, 10 | 194 × 368 | Panah Blok, tanpa emoji |
 | 11 | 286 × 482 | Panah Besar dengan ikon biru |
 
 APK ada di halaman [Releases](https://github.com/fajarf18/GNAV-Huawei-Band/releases). Pasang satu saja; dua varian yang aktif bersamaan membuat notifikasi dobel. Di langkah pemasangan, ganti "11" dengan nomor Band Anda.
 
-Varian Band 6 sampai 10 baru diuji lewat simulasi. Jika panahnya tidak rapi atau muncul kotak kosong, ganti **Gaya Panah** ke **Panah Huruf**.
+### Band 6 sampai 10
+
+Gunakan versi 1.5 atau lebih baru. Di versi 1.4 panahnya tampil tidak utuh, karena Band membuang karakter kosong yang dipakai untuk mengatur posisi.
+
+<img src="docs/pratinjau-panah-band6-10.png" width="420" alt="Pratinjau panah Band 6 sampai 10">
+
+*Gambar ini simulasi, bukan foto Band. Versi 1.5 belum dikonfirmasi di Band asli.*
+
+Titik kecil di kiri panah berfungsi menahan posisinya. Jika bentuknya belum pas, tekan **Gaya Panah** untuk berganti gaya:
+
+| Gaya | Kegunaan |
+|---|---|
+| Panah Blok (█) | Pilihan awal |
+| Panah Blok tanpa titik | Paling bersih, tetapi bisa berantakan jika Band memangkas spasi di awal baris |
+| Panah Blok latar titik | Paling aman, tidak memakai spasi |
+| Panah Huruf (`<<<`) | Cadangan jika panah blok tetap tidak rapi |
 
 ## Cara kerja
 

@@ -11,8 +11,8 @@ android {
         applicationId = "com.rigtex.nav"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     // Satu varian per model; nama dan gaya panahnya ada di src/bandN/res/values/device.xml

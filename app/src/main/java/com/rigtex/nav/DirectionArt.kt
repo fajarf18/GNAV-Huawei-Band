@@ -23,6 +23,8 @@ object DirectionArt {
 
         // Tanpa emoji, untuk Band yang tidak bisa menampilkannya
         BLOCK("Panah Blok (█)"),
+        BLOCK_CLEAN("Panah Blok tanpa titik"),
+        BLOCK_DOTS("Panah Blok latar titik"),
         LETTERS("Panah Huruf (<<<)")
     }
 
@@ -111,7 +113,9 @@ object DirectionArt {
         Style.COLORED_POSITIONED -> renderColoredPositioned(type)
         Style.WHITE_POSITIONED -> renderWhitePositioned(type)
         Style.CLEAN_EMOJI -> renderCleanEmoji(type)
-        Style.BLOCK -> BigArrow.renderNarrow(type, block = "█", blank = "\u3000")
+        Style.BLOCK -> BigArrow.renderBlock(type, BigArrow.Filler.DOT_EDGE)
+        Style.BLOCK_CLEAN -> BigArrow.renderBlock(type, BigArrow.Filler.SPACES)
+        Style.BLOCK_DOTS -> BigArrow.renderBlock(type, BigArrow.Filler.DOTS)
         Style.LETTERS -> BigArrow.renderLetters(type)
     }
 
